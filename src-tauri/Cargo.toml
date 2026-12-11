@@ -1,6 +1,6 @@
 [package]
 name = "ccswitch-deeplink-exporter"
-version = "0.3.1"
+version = "0.3.3"
 edition = "2021"
 description = "CC Switch Deeplink Exporter"
 
@@ -19,3 +19,4 @@ dirs = "5"
 urlencoding = "2"
 reqwest = { version = "0.12", features = ["json"] }
 tokio = { version = "1", features = ["fs", "io-util"] }
+toml = "0.8"

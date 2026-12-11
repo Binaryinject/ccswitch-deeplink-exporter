@@ -17,7 +17,8 @@ A lightweight desktop tool that reads the [CC Switch](https://github.com/farion1
 ### Features
 
 - **Auto-detect** — Reads `~/.cc-switch/cc-switch.db` directly, no manual export needed
-- **Multi-app support** — Claude, Codex, Gemini providers
+- **Multi-app support** — Exports providers supported by the current CC Switch deeplink protocol
+- **Usage settings** — Carries JavaScript usage scripts and their API key, URL, token, user ID, enabled state, and polling interval
 - **Skill repos** — Export deeplinks for all configured Skill repositories
 - **One-click copy** — Copy single deeplink or all links at once
 - **HTML export** — Generate a standalone shareable HTML page
@@ -26,7 +27,7 @@ A lightweight desktop tool that reads the [CC Switch](https://github.com/farion1
 
 ### Screenshots
 
-> Dark-themed UI with provider cards, filter buttons, and copy/export actions.
+> Material UI interface with searchable provider cards, usage query status, filtering, copy, and HTML export.
 
 ### Prerequisites
 
@@ -56,8 +57,8 @@ Output: `src-tauri/target/release/ccswitch-deeplink-exporter.exe`
 
 1. The Rust backend opens `~/.cc-switch/cc-switch.db` (SQLite) in read-only mode
 2. Queries the `providers`, `provider_endpoints`, and `skill_repos` tables
-3. Constructs `ccswitch://v1/import?...` deeplinks with Base64-encoded config
-4. The frontend renders provider cards with copy/import actions
+3. Reads provider settings and usage query metadata, then constructs links supported by the current `ccswitch://v1/import` protocol
+4. The Material UI frontend renders provider cards with copy/import actions and exports a standalone HTML page
 
 ### Deeplink Format
 
@@ -75,8 +76,8 @@ The `config` parameter contains the full provider configuration (API key, endpoi
 |-------|-----------|
 | Desktop framework | [Tauri v2](https://tauri.app) |
 | Backend | Rust + [rusqlite](https://crates.io/crates/rusqlite) |
-| Frontend | TypeScript + Vite |
-| Styling | Vanilla CSS (dark theme) |
+| Frontend | React + TypeScript + Vite |
+| Components | Material UI |
 
 ### License
 
